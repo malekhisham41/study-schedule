@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جدول مالك للامتحان</title>
+<title>Malek's Schedule</title>
 <style>
 :root{--ds-page:#fffdf9;--ds-ink:#251f21;--ds-ink-2:#585254;--ds-hairline:#eae9ea;--ds-teal:#73a89a}
 html,body{margin:0;background:#fffdf9;color:#251f21;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;font-size:14px;line-height:24px}
@@ -91,7 +91,7 @@ const keep=window.scrollY;
 const doneN=all.filter(c=>S.done[c.id]).length;const totalMin=all.reduce((a,c)=>a+(eff(c)||0),0);const unknown=all.filter(c=>c.study==null&&!S.durs[c.id]).length;
 const used=[...new Set(all.map(c=>c.subj))].filter(k=>k!=='psych'&&k!=='practical');
 const chips=[['all','الكل'],['CVS','CVS'],['Renal','Renal'],['Psych','Psych'],['practical','عملي']].concat(used.map(k=>[k,SUBJ[k][0]]));
-let h='<div class="sch-hero"><div class="sch-kicker">خطة اللم قبل الامتحان</div><h1 class="sch-h1">جدول مالك</h1><div class="sch-stats"><div><b>'+AR(DAYS.length)+'</b><span>يوم</span></div><div><b>'+AR(all.length)+'</b><span>كارت</span></div><div><b>'+AR(Math.round(totalMin/60))+'</b><span>ساعة</span></div></div>';
+let h='<div class="sch-hero"><div class="sch-kicker">خطة اللم قبل الامتحان</div><h1 class="sch-h1">Malek\'s Schedule</h1><div class="sch-stats"><div><b>'+AR(DAYS.length)+'</b><span>يوم</span></div><div><b>'+AR(all.length)+'</b><span>كارت</span></div><div><b>'+AR(Math.round(totalMin/60))+'</b><span>ساعة</span></div></div>';
 h+='<div class="sch-hint">من '+fmt(DAYS[0].date)+' لـ '+fmt(DAYS[DAYS.length-1].date)+'. وقت كل كارت = مدة الفيديو + نص ساعة. الامتحان بعد حوالي ٣ أسابيع (حوالي ٢٠ ديسمبر)، والأيام الأخيرة فاضية للمراجعة.</div><div class="sch-bar"><i style="width:'+(all.length?doneN/all.length*100:0)+'%"></i></div><div class="sch-progress"><b>'+doneN+'</b> من '+all.length+' خلصوا</div></div>';
 h+='<div class="sch-filters">'+chips.map(c=>'<button class="sch-chip'+(filter===c[0]?' is-on':'')+'" data-act="filter" data-id="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
 DAYS.forEach((day,i)=>{const cs=day.cards.filter(matches);if(!cs.length)return;const d=new Date(day.date+'T00:00:00Z');const mins=day.cards.reduce((a,c)=>a+(eff(c)||c.slot||0),0);const dn=day.cards.filter(c=>S.done[c.id]).length;

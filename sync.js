@@ -1,7 +1,8 @@
 /* Malek's Schedule - cross-device sync. Same timer, ticks and durations on every device. */
 (function () {
-  var URLB = 'https://ntfy.sh/malek-study-sync-9k4x7qm2';
-  var lastSig = '', lastLocal = 0, seeded = false, ready = false, pushT = null, busy = false;
+  var TOPIC = (location.hash.match(/topic=([A-Za-z0-9_-]+)/) || [0, 'malek-study-sync-9k4x7qm2'])[1];
+  var URLB = 'https://ntfy.sh/' + TOPIC;
+  var lastSig = '', lastLocal = 0, ready = false, pushT = null, busy = false;
   function ids() {
     var s = {};
     DAYS.forEach(function (d) { d.cards.forEach(function (c) { s[c.id] = 1; }); });
@@ -72,7 +73,6 @@
         });
         badge('متزامن على كل أجهزتك', 0);
         if (best) apply(best);
-        else if (!seeded) { seeded = true; push(); }
         busy = false;
       })
       .catch(function () { busy = false; ready = true; badge('مش متزامن، هيحاول تاني', 1); });

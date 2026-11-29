@@ -1,6 +1,6 @@
 /* Malek's Schedule - cross-device sync. Same timer, ticks and durations on every device. */
 (function () {
-  var TOPIC = (location.hash.match(/topic=([A-Za-z0-9_-]+)/) || [0, 'malek-study-sync-9k4x7qm2'])[1];
+  var TOPIC = (location.hash.match(/topic=([A-Za-z0-9_-]+)/) || [0, 'malek-study-sync-v2-8t3m5r'])[1];
   var URLB = 'https://ntfy.sh/' + TOPIC;
   var lastSig = '', lastLocal = 0, ready = false, pushT = null, busy = false;
   function ids() {
@@ -48,7 +48,7 @@
     for (k in (r.run || {})) { e = r.run[k]; if (V[k] && e && isFinite(e.end)) run[k] = { end: e.end }; }
     S.done = done; S.left = left; S.durs = durs;
     lastLocal = t;
-    lastSig = JSON.stringify(pack());
+    lastSig = sig();
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {}
     render();
     return true;
@@ -73,14 +73,24 @@
         });
         badge('متزامن على كل أجهزتك', 0);
         if (best) apply(best);
+        else if (hasData() && lastSig === '') { lastSig = sig(); lastLocal = Date.now(); push(); }
         busy = false;
       })
       .catch(function () { busy = false; ready = true; badge('مش متزامن، هيحاول تاني', 1); });
   }
+  function sig() {
+    var p = pack();
+    return JSON.stringify({ done: p.done, left: p.left, durs: p.durs, run: p.run });
+  }
+  function hasData() {
+    var p = pack();
+    return !!(Object.keys(p.done).length || Object.keys(p.left).length || Object.keys(p.durs).length || Object.keys(p.run).length);
+  }
   function watch() {
     if (!ready) return;
-    var sig = JSON.stringify(pack());
-    if (sig !== lastSig) { lastSig = sig; lastLocal = Date.now(); push(); }
+    var s = sig();
+    if (lastSig === '') { lastSig = s; return; }
+    if (s !== lastSig) { lastSig = s; lastLocal = Date.now(); push(); }
   }
   pull();
   setInterval(pull, 20000);

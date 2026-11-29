@@ -65,10 +65,10 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const dur=m=>{if(m==null)return 'المدة لسه مش معروفة';const h=Math.floor(m/60),x=m%60;return h===0?AR(x)+' د':x===0?AR(h)+' س':AR(h)+' س و'+AR(x)+' د'};
 const clock=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h>0?h+':':'')+p(m)+':'+p(x)};
 const KEY='malek-study-v1';
-let S={done:{},left:{},durs:{}};
+let S={done:{},left:{},durs:{},run:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let filter='all';const run={};// id -> {end}
+let filter='all';const run=(S.run=S.run||{});// id -> {end}
 const all=DAYS.flatMap(d=>d.cards);
 const eff=c=>S.durs[c.id]?S.durs[c.id]+30:c.study;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Malek's Schedule"><meta name="theme-color" content="#14332e">
 <title>Malek's Schedule</title>
 <style>
 :root{--ds-page:#fffdf9;--ds-ink:#251f21;--ds-ink-2:#585254;--ds-hairline:#eae9ea;--ds-teal:#73a89a}
@@ -99,7 +98,7 @@ DAYS.forEach((day,i)=>{const cs=day.cards.filter(matches);if(!cs.length)return;c
 h+='<section class="sch-day"><div class="sch-dayhead"><span class="sch-dayno">يوم '+AR(i+1)+'</span><span class="sch-daydate">'+DN[d.getUTCDay()]+' '+AR(d.getUTCDate())+' '+MO[d.getUTCMonth()]+'</span><span class="sch-dayinfo">'+dur(mins)+' · '+dn+'/'+day.cards.length+'</span></div><div class="sch-cards">'+cs.map(cardHtml).join('')+'</div></section>'});
 h+='<p class="sch-closing">'+(unknown?AR(unknown)+' كروت مدتها لسه مش معروفة، مش محسوبة في الإجمالي، اكتب مدتها على الكارت. ':'')+'علامة "خلصت" والتايمر ومدد الكروت بتتحفظ على المتصفح في تليفونك.</p>';
 document.getElementById('app').innerHTML=h;window.scrollTo(0,keep)}
-function tickAll(){for(const id in run){const r=run[id];const s=(r.end-Date.now())/1000;const el=document.querySelector('[data-clock="'+id+'"]');if(s<=0){delete run[id];S.left[id]=0;save();try{window.__done&&window.__done(id)}catch(e){}render();return}if(el)el.textContent=clock(s)}}
+function tickAll(){for(const id in run){const r=run[id];const s=(r.end-Date.now())/1000;const el=document.querySelector('[data-clock="'+id+'"]');if(s<=0){delete run[id];S.left[id]=0;save();render();return}if(el)el.textContent=clock(s)}}
 setInterval(tickAll,500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,a=b.dataset.act;const card=all.find(c=>c.id===id);
 if(a==='filter'){filter=id}
@@ -112,18 +111,4 @@ else if(a==='cleardur'){delete S.durs[id];delete S.left[id];delete run[id];save(
 render()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.in){const b=document.querySelector('[data-act="savedur"][data-id="'+e.target.dataset.in+'"]');if(b)b.click()}});
 render();
-/* wake lock + short end beep via WebAudio (no <audio>, no media session) */
-(function(){
-let ctx=null,lock=null;
-const running=()=>Object.keys(run);
-function ac(){try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}}catch(e){}return ctx}
-async function wl(){try{if(!('wakeLock' in navigator))return;if(running().length&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}else if(!running().length&&lock){await lock.release();lock=null}}catch(e){}}
-window.__done=function(id){try{const c=ac();if(c){if(c.state==='suspended')c.resume();const t=c.currentTime;for(let i=0;i<3;i++){const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(0.0001,t+i*0.35);g.gain.linearRampToValueAtTime(0.25,t+i*0.35+0.02);g.gain.linearRampToValueAtTime(0.0001,t+i*0.35+0.25);o.connect(g);g.connect(c.destination);o.start(t+i*0.35);o.stop(t+i*0.35+0.3)}}}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}setTimeout(wl,0)};
-document.addEventListener('click',()=>{ac();setTimeout(wl,0)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickAll();render();wl()}});
-wl();
-})();
-
-
-
 </script></body></html>

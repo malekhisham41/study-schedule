@@ -9,6 +9,7 @@
   var NL = String.fromCharCode(10);
   var V = {};
   DAYS.forEach(function (d) { d.cards.forEach(function (c) { V[c.id] = 1; }); });
+  ['chal-rbio','chal-rphysio','chal-rpharma'].forEach(function (k) { V[k] = 1; });   /* challenge: practicals that have no card */
   var MT = (S.mt = S.mt || {});            /* per card: [done, left, durs, run] last change */
   var ready = false, busy = false, pushT = null, lastSig = null, prev = null;
 

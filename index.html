@@ -231,7 +231,7 @@ else if(a==='tick'){const r=ROWS.find(x=>x.key===id);if(!r)return;const on=!rowD
  else{if(on)S.done[id]=true;else delete S.done[id]}save()}
 else if(a==='cr'){const it=CH_ALL.find(y=>y.id===id);if(confirm('Reset the timer for '+(it?it.label:'this practical')+'? The tick stays as it is.')){delete run[id];delete S.left[id];save()}}
 else if(a==='ct'){if(chRun(id)){chStop(id)}else{CH_ALL.forEach(x=>chStop(x.id));run[id]={end:Date.now()}}save()}
-else if(a==='ch'){const cc=cardOf(id);if(cc){if(S.done[id])delete S.done[id];else S.done[id]=true;save()}}
+else if(a==='ch'){if(S.done[id])delete S.done[id];else S.done[id]=true;save()}
 else if(a==='sw'){if(run[id]){S.left[id]=Math.round(el({key:id}));delete run[id]}else{if(CH_ALL.some(x=>x.id===id))CH_ALL.forEach(x=>chStop(x.id));run[id]={end:Date.now()}}save()}
 render()});
 render();</script><script>
